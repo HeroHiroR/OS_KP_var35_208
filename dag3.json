@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    { "id": 10, "cmd": "echo '10: Start batch'", "depends_on": [] },
+    { "id": 21, "cmd": "sleep 2 && echo '21: Worker A'", "depends_on": [10] },
+    { "id": 22, "cmd": "sleep 2 && echo '22: Worker B'", "depends_on": [10] },
+    { "id": 23, "cmd": "sleep 2 && echo '23: Worker C'", "depends_on": [10] },
+    { "id": 24, "cmd": "sleep 2 && echo '24: Worker D'", "depends_on": [10] },
+    { "id": 25, "cmd": "sleep 2 && echo '25: Worker E'", "depends_on": [10] },
+    { "id": 26, "cmd": "sleep 2 && echo '26: Worker F'", "depends_on": [10] },
+    { "id": 30, "cmd": "echo '30: Collect results'", "depends_on": [21, 22, 23, 24, 25, 26] }
+  ]
+}

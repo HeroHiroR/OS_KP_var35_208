@@ -1,0 +1,10 @@
+{
+  "jobs": [
+    { "id": 1, "cmd": "echo '1: Init workspace'", "depends_on": [] },
+    { "id": 2, "cmd": "sleep 1 && echo '2: Compile Core'", "barrier": "build_sync", "depends_on": [1] },
+    { "id": 3, "cmd": "sleep 3 && echo '3: Compile UI'", "barrier": "build_sync", "depends_on": [1] },
+    { "id": 4, "cmd": "sleep 1 && echo '4: Prepare DB (no barrier)'", "depends_on": [1] },
+    { "id": 5, "cmd": "echo '5: Run Integration Tests (after build_sync)'", "depends_on": [2] },
+    { "id": 6, "cmd": "echo '6: Deploy All'", "depends_on": [4, 5] }
+  ]
+}

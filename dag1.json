@@ -1,0 +1,10 @@
+{
+  "jobs": [
+    { "id": 1, "cmd": "sleep 1 && echo 'Job 1'", "barrier": "init_sync", "depends_on": [] },
+    { "id": 2, "cmd": "sleep 3 && echo 'Job 2'", "barrier": "init_sync", "depends_on": [] },
+    { "id": 3, "cmd": "sleep 1 && echo 'Job 3'", "depends_on": [] },
+    { "id": 4, "cmd": "echo 'Job 4 (ждал 1 и 2 через барьер)'", "depends_on": [1] },
+    { "id": 5, "cmd": "echo 'Job 5 (не ждал барьер)'", "depends_on": [3] },
+    { "id": 6, "cmd": "echo 'Job 6 (FINAL)'", "depends_on": [4, 5] }
+  ]
+}
